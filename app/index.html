@@ -66,7 +66,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="10.8" cy="10.8" r="7.7"/><path d="m16.5 16.5 5 5"/>
         </svg>
-        <input type="search" aria-label="Search items" placeholder="Search items…" autocomplete="off">
+        <input id="list-filter" type="search" aria-label="Filter this list" placeholder="Filter this list…" autocomplete="off">
       </label>
     </div>
 
@@ -385,6 +385,21 @@
       <p role="status"></p>
       <button class="action primary" id="show-all" type="button">Show all items</button>
     </div>
+
+    <form class="store-search" role="search" aria-label="Search Loblaws"
+          action="https://www.loblaws.ca/en/search" method="get" target="_blank" rel="noopener noreferrer">
+      <h2><label for="store-query">Need anything else?</label></h2>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="7.7"/><path d="m16.5 16.5 5 5"/>
+        </svg>
+        <input id="store-query" type="search" name="search-bar" placeholder="Search all Loblaws products…"
+               required pattern=".*\S.*" enterkeyhint="search">
+      </div>
+      <button class="action primary" type="submit">
+        Search Loblaws <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+    </form>
   </main>
 
   <dialog aria-labelledby="reset-title" aria-describedby="reset-description">

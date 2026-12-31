@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mom’s Shopping List",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open a quick, device-only shopping list when visiting the Loblaws homepage.",
   "permissions": ["declarativeNetRequestWithHostAccess"],
   "host_permissions": ["https://www.loblaws.ca/*", "https://loblaws.ca/*"],

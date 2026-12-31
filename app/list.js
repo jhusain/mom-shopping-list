@@ -5,7 +5,7 @@ const legacyKey = 'mom-shopping-list.checked.v1';
 const lifetime = 72 * 60 * 60 * 1000;
 const notice = document.querySelector('#notice');
 const filters = document.querySelectorAll('[data-filter]');
-const search = document.querySelector('input[type=search]');
+const search = document.querySelector('#list-filter');
 const reset = document.querySelector('#reset');
 const dialog = document.querySelector('dialog');
 const summary = document.querySelector('#summary');
