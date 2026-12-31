@@ -156,6 +156,21 @@ input[type=search] {
   appearance: none;
 }
 input::placeholder { color: #6b726c; }
+.store-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 34px;
+}
+.store-search h2 { grid-column: 1 / -1; margin-bottom: 0; }
+.store-search .search { width: 100%; }
+.store-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+}
 section { margin-top: 34px; }
 h2 {
   display: flex;
@@ -342,6 +357,7 @@ dialog form { display: flex; justify-content: end; gap: 8px; margin-top: 22px; }
   progress { flex: 1 1 0; height: 8px; }
   #reset { font-size: .92rem; padding: 0; }
   .toolbar { flex-direction: column-reverse; gap: 14px; }
+  .store-search { grid-template-columns: 1fr; margin-top: 24px; }
   .filters, .search { width: 100%; }
   .filters button { flex: 1; padding-inline: 4px; }
   input[type=search] { height: 44px; }
