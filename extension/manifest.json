@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Mom’s Shopping List",
+  "version": "1.0.0",
+  "description": "Open a quick, device-only shopping list when visiting the Loblaws homepage.",
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://www.loblaws.ca/*", "https://loblaws.ca/*"],
+  "declarative_net_request": {
+    "rule_resources": [{"id": "homepage", "enabled": true, "path": "rules.json"}]
+  },
+  "web_accessible_resources": [
+    {"resources": ["index.html"], "matches": ["<all_urls>"]}
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-ancestors 'none'; connect-src 'none'"
+  },
+  "action": {"default_title": "Open Mom’s Shopping List"},
+  "background": {"service_worker": "open.js"}
+}
