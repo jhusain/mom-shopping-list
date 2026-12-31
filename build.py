@@ -21,10 +21,18 @@ message = (
     '<p class="notice">Saved on this device only. Your Loblaws cart is separate. '
     '<a href="https://www.loblaws.ca/en?show-store=1">Open Loblaws</a></p>'
 )
+checkout = (
+    '    <a class="checkout action primary" href="https://www.loblaws.ca/en/cartReview"\n'
+    '       target="_blank" rel="noopener noreferrer">\n'
+    '      Check out <svg aria-hidden="true"><use href="#arrow"/></svg>\n'
+    '    </a>'
+)
 html = index.read_text(encoding='utf-8')
-if notice not in html:
-    raise ValueError('Missing notification area')
-index.write_text(html.replace(notice, message + '\n    ' + notice), encoding='utf-8')
+if notice not in html or '  </main>' not in html:
+    raise ValueError('Missing extension insertion point')
+html = html.replace(notice, message + '\n    ' + notice)
+html = html.replace('  </main>', checkout + '\n  </main>')
+index.write_text(html, encoding='utf-8')
 
 with ZipFile(output / 'mom-shopping-list.zip', 'w', ZIP_DEFLATED) as archive:
     for path in sorted(extension.rglob('*')):
