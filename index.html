@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f1">
+  <title>Mom’s Shopping List</title>
+  <link rel="icon" href="images/basket.webp">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="style.css">
+  <script src="list.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24">
+      <path d="M5 18C-1 5 13 7 21 2c1 8-1 21-14 18M2 22l13-12"/>
+    </symbol>
+    <symbol id="milk" viewBox="0 0 24 24">
+      <path d="M8 2h8v3H8zM9 5v2.5C9 10 6 10.5 6 14v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6c0-3.5-3-4-3-6.5V5M6 14c4-3 8 3 12 0"/>
+    </symbol>
+    <symbol id="jar" viewBox="0 0 24 24">
+      <rect x="5" y="2" width="14" height="4" rx="1.3"/>
+      <path d="M7 6v2c-2 1-2.5 2.3-2.5 4v7a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-7c0-1.7-.5-3-2.5-4V6M9 3v2m3-2v2m3-2v2"/>
+      <rect x="8.5" y="12" width="7" height="5" rx="1"/>
+    </symbol>
+    <symbol id="drink" viewBox="0 0 24 24">
+      <path d="M5 8h14l-2 14H7L5 8Zm7 4 2-9 5-1M4 8h16M6 13c4-3 8 3 12 0"/>
+    </symbol>
+    <symbol id="house" viewBox="0 0 24 24">
+      <path d="M2 11 12 2l10 9m-18-1v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10"/>
+      <path d="M12 17c-2.4-1.5-5.4-3.9-3.5-6 1.2-1.3 2.7-.7 3.5.4.8-1.1 2.3-1.7 3.5-.4 1.9 2.1-1.1 4.5-3.5 6Z"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <header>
+      <h1>Mom’s <span>Shopping List</span> <svg class="heart" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M25 41C14 34 1 22 5 12 9 2 20 11 23 20 27 7 39 2 43 11 48 23 31 33 25 41Z"/>
+      </svg></h1>
+      <!-- Header illustration made with the built-in image generator.
+           A landscape-format cookbook spot illustration of a low honey-brown woven market basket packed with leafy greens, a baguette leaning left, tomatoes, and a glass milk bottle. A red gingham napkin peeks over the rim. One lemon and a sprig of leaves rest beside it. Charming loose gouache and coloured pencil, bold simple shapes, rich forest greens, warm reds, ochre and cream. Close framing, whole silhouette visible on a transparent background. No text, no border, no scenery. -->
+      <img class="basket" src="images/basket.webp" alt="" width="744" height="496">
+      <div class="progress">
+        <output id="summary">0 of 19 checked</output>
+        <progress value="0" max="19" aria-label="Items checked"></progress>
+        <button id="reset" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5v6h6M3 11a9 9 0 1 1 2.4 7.2"/>
+          </svg>
+          Clear cart
+        </button>
+      </div>
+    </header>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Show items">
+        <button type="button" data-filter="all" aria-pressed="true">All items</button>
+        <button type="button" data-filter="todo" aria-pressed="false">To buy</button>
+        <button type="button" data-filter="done" aria-pressed="false">Checked</button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="7.7"/><path d="m16.5 16.5 5 5"/>
+        </svg>
+        <input type="search" aria-label="Search items" placeholder="Search items…" autocomplete="off">
+      </label>
+    </div>
+
+    <section aria-labelledby="leaf-title">
+      <h2 id="leaf-title">
+        <svg aria-hidden="true"><use href="#leaf"/></svg>
+        Produce <span class="count">2</span>
+      </h2>
+      <ul>
+        <li>
+          <label class="product" for="item-21644936001_EA">
+            <img src="images/avocado-bag.webp" alt="" width="800" height="800">
+            <span>
+              <span class="name">Avocado Bag</span>
+              <span class="meta">Farmer's Market <span class="size">1 bag</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/avocado-bag/p/21644936001_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Avocado Bag at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21644936001_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21185241_EA">
+            <img src="images/micro-arugula.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Micro Arugula</span>
+              <span class="meta">GoodLeaf <span class="size">50 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/micro-arugula/p/21185241_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Micro Arugula at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21185241_EA">
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="milk-title">
+      <h2 id="milk-title">
+        <svg aria-hidden="true"><use href="#milk"/></svg>
+        Dairy &amp; Alternatives <span class="count">3</span>
+      </h2>
+      <ul>
+        <li>
+          <label class="product" for="item-21157608_KG">
+            <img src="images/brie-cheese.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Brie Cheese</span>
+              <span class="meta">L'Extra <span class="size">Approx. 200 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/brie-cheese/p/21157608_KG"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Brie Cheese at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21157608_KG">
+        </li>
+        <li>
+          <label class="product" for="item-21584939_EA">
+            <img src="images/organic-greek-plain-yogurt-0.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Organic Greek Plain Yogurt 0%</span>
+              <span class="meta">Olympic <span class="size">650 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/organic-greek-plain-yogurt-0/p/21584939_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Organic Greek Plain Yogurt 0% at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21584939_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20308979_EA">
+            <img src="images/soy-milk-alternative-unsweetened-dairy-free.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Soy Milk Alternative, Unsweetened, Dairy Free</span>
+              <span class="meta">Silk <span class="size">1.89 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/soy-milk-alternative-unsweetened-dairy-free/p/20308979_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Soy Milk Alternative, Unsweetened, Dairy Free at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20308979_EA">
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="jar-title">
+      <h2 id="jar-title">
+        <svg aria-hidden="true"><use href="#jar"/></svg>
+        Pantry <span class="count">5</span>
+      </h2>
+      <ul>
+        <li>
+          <label class="product" for="item-21404808_EA">
+            <img src="images/unsalted-mixed-nuts.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Unsalted Mixed Nuts</span>
+              <span class="meta">President's Choice <span class="size">680 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/unsalted-mixed-nuts/p/21404808_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Unsalted Mixed Nuts at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21404808_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21517176_EA">
+            <img src="images/organic-ground-coffee-decaf.webp" alt="" width="800" height="800">
+            <span>
+              <span class="name">Organic Ground Coffee, Decaf</span>
+              <span class="meta">Kicking Horse <span class="size">284 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/organic-ground-coffee-decaf/p/21517176_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Organic Ground Coffee, Decaf at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21517176_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20371617_EA">
+            <img src="images/organic-virgin-coconut-oil.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Organic Virgin Coconut Oil</span>
+              <span class="meta">Nutiva <span class="size">444 mL</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/organic-virgin-coconut-oil/p/20371617_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Organic Virgin Coconut Oil at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20371617_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21362575_EA">
+            <img src="images/monk-fruit-sweetener.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Monk Fruit Sweetener</span>
+              <span class="meta">Whole Earth <span class="size">235 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/monk-fruit-sweetener/p/21362575_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Monk Fruit Sweetener at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21362575_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20548676_EA">
+            <img src="images/boneless-skinless-sustainably-sourced-wild-pacific.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Boneless &amp; Skinless Sustainably Sourced Wild Pacific Sockeye Salmon</span>
+              <span class="meta">President's Choice <span class="size">170 g</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/boneless-skinless-sustainably-sourced-wild-pacific/p/20548676_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Boneless &amp; Skinless Sustainably Sourced Wild Pacific Sockeye Salmon at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20548676_EA">
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="drink-title">
+      <h2 id="drink-title">
+        <svg aria-hidden="true"><use href="#drink"/></svg>
+        Drinks <span class="count">4</span>
+      </h2>
+      <ul>
+        <li>
+          <label class="product" for="item-21178151_EA">
+            <img src="images/organic-pure-tart-cherry-juice.webp" alt="" width="800" height="800">
+            <span>
+              <span class="name">Organic Pure Tart Cherry Juice</span>
+              <span class="meta">Lakewood <span class="size">946 mL</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/organic-pure-tart-cherry-juice/p/21178151_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Organic Pure Tart Cherry Juice at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21178151_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21339626_EA">
+            <img src="images/synergy-the-real-kombucha-divine-grape.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Synergy The Real Kombucha Divine Grape</span>
+              <span class="meta">GT's <span class="size">1.4 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/synergy-the-real-kombucha-divine-grape/p/21339626_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Synergy The Real Kombucha Divine Grape at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21339626_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21441097_EA">
+            <img src="images/synergy-the-real-kombucha-guava-goddess.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Synergy The Real Kombucha Guava Goddess</span>
+              <span class="meta">GT's <span class="size">1.4 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/synergy-the-real-kombucha-guava-goddess/p/21441097_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Synergy The Real Kombucha Guava Goddess at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21441097_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21008501_EA">
+            <img src="images/synergy-the-real-kombucha-trilogy.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Synergy The Real Kombucha Trilogy</span>
+              <span class="meta">GT's <span class="size">1.4 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/synergy-the-real-kombucha-trilogy/p/21008501_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Synergy The Real Kombucha Trilogy at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21008501_EA">
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="house-title">
+      <h2 id="house-title">
+        <svg aria-hidden="true"><use href="#house"/></svg>
+        Health &amp; Household <span class="count">5</span>
+      </h2>
+      <ul>
+        <li>
+          <label class="product" for="item-21236176_EA">
+            <img src="images/women-50-tablets.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Women 50+ Tablets</span>
+              <span class="meta">Centrum <span class="size">90 tablets</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/women-50-tablets/p/21236176_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Women 50+ Tablets at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21236176_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20067905_EA">
+            <img src="images/laundry-liquid-unscented.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Laundry Liquid, Unscented</span>
+              <span class="meta">Nature Clean <span class="size">3 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/laundry-liquid-unscented/p/20067905_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Laundry Liquid, Unscented at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20067905_EA">
+        </li>
+        <li>
+          <label class="product" for="item-21179804_EA">
+            <img src="images/hypoallergenic-fabric-softener.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Hypoallergenic Fabric Softener</span>
+              <span class="meta">Eco-Max <span class="size">3 L</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/hypoallergenic-fabric-softener/p/21179804_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Hypoallergenic Fabric Softener at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-21179804_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20174399_EA">
+            <img src="images/facial-tissues-2-ply-6-boxes-200-sheets.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Facial Tissues, 2 Ply, 200 Sheets</span>
+              <span class="meta">No Name <span class="size">6 boxes</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/facial-tissues-2-ply-6-boxes-200-sheets/p/20174399_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Facial Tissues, 2 Ply, 200 Sheets at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20174399_EA">
+        </li>
+        <li>
+          <label class="product" for="item-20118684_EA">
+            <img src="images/regular-rolls-paper-towels-2-pack.avif" alt="" width="800" height="800">
+            <span>
+              <span class="name">Regular Rolls Paper Towels</span>
+              <span class="meta">No Name <span class="size">2 rolls</span></span>
+            </span>
+          </label>
+          <a class="details" href="https://www.loblaws.ca/en/regular-rolls-paper-towels-2-pack/p/20118684_EA"
+             target="_blank" rel="noopener noreferrer" aria-label="Details for Regular Rolls Paper Towels at Loblaws (new tab)">
+            Details <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+          <input type="checkbox" id="item-20118684_EA">
+        </li>
+      </ul>
+    </section>
+
+    <div class="empty" hidden>
+      <p role="status"></p>
+      <button class="action primary" id="show-all" type="button">Show all items</button>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="reset-title" aria-describedby="reset-description">
+    <h2 id="reset-title">Clear your cart?</h2>
+    <p id="reset-description">This removes all quantities from the list on this device.</p>
+    <form method="dialog">
+      <button class="action" value="cancel" autofocus>Cancel</button>
+      <button class="action primary" value="reset">Clear cart</button>
+    </form>
+  </dialog>
+
+  <template id="quantity-controls">
+    <div class="stepper" hidden>
+      <button type="button" class="minus">−</button>
+      <input type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]+" value="1">
+      <button type="button" class="plus">+</button>
+    </div>
+  </template>
+</body>
+</html>
